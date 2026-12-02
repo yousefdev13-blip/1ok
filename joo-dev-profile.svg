@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="75%">
+      <stop offset="0%" stop-color="#6b7319"/>
+      <stop offset="70%" stop-color="#151710"/>
+      <stop offset="100%" stop-color="#0b0c09"/>
+    </radialGradient>
+  </defs>
+  <rect width="200" height="200" rx="100" fill="url(#bg)"/>
+  <circle cx="100" cy="100" r="84" fill="none" stroke="#eaff00" stroke-width="3" opacity=".35"/>
+  <text x="100" y="94" fill="#eaff00" text-anchor="middle"
+    font-family="Arial, sans-serif" font-size="48" font-weight="900"
+    letter-spacing="-4">JOO</text>
+  <text x="100" y="143" fill="#f7f8f3" text-anchor="middle"
+    font-family="Arial, sans-serif" font-size="43" font-weight="900"
+    letter-spacing="-3">DEV</text>
+</svg>

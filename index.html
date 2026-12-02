@@ -1,0 +1,1015 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#080808" />
+    <title>JOO DEV</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #080908;
+        --panel: #111310;
+        --panel2: #191c15;
+        --line: #30352a;
+        --lime: #eaff00;
+        --white: #f7f8f3;
+        --muted: #a5aa9a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: var(--bg);
+        color: var(--white);
+        font-family: Alexandria, Arial, sans-serif;
+      }
+      body {
+        min-height: 100svh;
+        overflow-x: hidden;
+        background:
+          radial-gradient(ellipse at 50% -20%, #3a4013 0, transparent 45%),
+          #080908;
+      }
+      button,
+      input,
+      textarea {
+        font: inherit;
+      }
+      .page {
+        width: min(1160px, 100%);
+        min-height: 100svh;
+        margin: auto;
+        padding: 22px 34px 18px;
+        display: flex;
+        flex-direction: column;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .logo {
+        font: 700 25px "Space Grotesk";
+        direction: ltr;
+        letter-spacing: -1px;
+      }
+      .logo span {
+        color: var(--lime);
+      }
+      .nav-right {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+      }
+      .tag {
+        border: 1px solid #454a32;
+        color: #d9dfc9;
+        padding: 8px 12px;
+        border-radius: 30px;
+        font-size: 10px;
+      }
+      .bell {
+        width: 37px;
+        height: 37px;
+        border: 1px solid #383d2c;
+        border-radius: 11px;
+        background: #14160f;
+        color: var(--lime);
+        font-size: 16px;
+      }
+      .cover {
+        height: 142px;
+        margin-top: 17px;
+        border-radius: 18px;
+        position: relative;
+        overflow: visible;
+        background: linear-gradient(110deg, #d9ed00, #f1ff24 48%, #b8c900);
+        isolation: isolate;
+      }
+      .cover:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 18px;
+        background:
+          repeating-linear-gradient(
+            130deg,
+            transparent 0 45px,
+            #ffffff17 46px 48px
+          ),
+          radial-gradient(circle at 70% 20%, #fff9, transparent 28%);
+        opacity: 0.65;
+      }
+      .cover:after {
+        content: "10K";
+        position: absolute;
+        left: 35px;
+        top: 5px;
+        font: 700 115px/1 "Space Grotesk";
+        letter-spacing: -9px;
+        color: #0a0b06;
+        opacity: 0.9;
+        z-index: -1;
+      }
+      .cover-title {
+        position: absolute;
+        right: 24px;
+        top: 23px;
+        color: #11130a;
+        font-size: 13px;
+        font-weight: 800;
+      }
+      .cover-sub {
+        position: absolute;
+        right: 24px;
+        top: 48px;
+        color: #272b0d;
+        font-size: 10px;
+      }
+      .profile {
+        position: relative;
+        margin-top: -45px;
+        padding: 0 25px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 7px;
+      }
+      .avatar {
+        width: 100px;
+        height: 100px;
+        border: 4px solid var(--lime);
+        border-radius: 50%;
+        background: #111;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 0 0 5px #080908;
+      }
+      .avatar-inner {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        background: #111;
+      }
+      .avatar-inner img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 35%;
+        display: block;
+      }
+      .profile-copy {
+        padding: 0;
+        text-align: center;
+      }
+      .name {
+        font-size: 21px;
+        font-weight: 900;
+        margin: 0 0 5px;
+      }
+      .handle {
+        font: 600 11px "Space Grotesk";
+        direction: ltr;
+        text-align: center;
+        color: var(--lime);
+      }
+      .bio {
+        font-size: 10px;
+        color: #c1c6b8;
+        margin-top: 7px;
+        line-height: 1.8;
+      }
+      .online {
+        color: var(--lime);
+        font-size: 10px;
+        white-space: nowrap;
+        padding-bottom: 12px;
+      }
+      .stats {
+        display: flex;
+        gap: 9px;
+        margin: 17px 25px 0;
+      }
+      .stat {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 10px 14px;
+        background: #151711;
+        border: 1px solid #2b3022;
+        border-radius: 10px;
+        min-width: 125px;
+      }
+      .stat b {
+        color: var(--lime);
+        font: 700 19px "Space Grotesk";
+      }
+      .stat span {
+        font-size: 10px;
+        color: #d7dccd;
+      }
+      .social-stat {
+        gap: 8px;
+      }
+      .social-links {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .social-link {
+        width: 29px;
+        height: 29px;
+        display: grid;
+        place-items: center;
+        border: 1px solid #3d432f;
+        border-radius: 50%;
+        color: var(--lime);
+        text-decoration: none;
+        transition: 0.2s;
+      }
+      .social-link:hover {
+        background: var(--lime);
+        color: #101207;
+        transform: translateY(-1px);
+      }
+      .social-link svg {
+        width: 15px;
+        height: 15px;
+        fill: currentColor;
+      }
+      .content {
+        display: grid;
+        grid-template-columns: 1fr 1.05fr;
+        gap: 22px;
+        margin: 22px 25px 0;
+        flex: 1;
+        min-height: 0;
+      }
+      .memories,
+      .message-card {
+        border: 1px solid #2c3125;
+        border-radius: 17px;
+        background: linear-gradient(145deg, #141710, #0f110d);
+        padding: 18px;
+      }
+      .section-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px;
+      }
+      .section-head h2 {
+        font-size: 12px;
+        margin: 0;
+        letter-spacing: 0.5px;
+      }
+      .section-head span {
+        font-size: 9px;
+        color: var(--lime);
+        letter-spacing: 2px;
+        direction: ltr;
+      }
+      .gallery {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr 1fr;
+        grid-template-rows: 80px 80px;
+        gap: 7px;
+      }
+      .tile {
+        border-radius: 9px;
+        overflow: hidden;
+        position: relative;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+        background: #11130d;
+        color: white;
+      }
+      .tile:first-child {
+        grid-row: span 2;
+      }
+      .tile:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(140deg, transparent, #0006);
+        pointer-events: none;
+      }
+      .tile video {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        background: #11130d;
+      }
+      .play-icon {
+        position: absolute;
+        z-index: 2;
+        inset: 0;
+        width: 35px;
+        height: 35px;
+        margin: auto;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: #eaff00;
+        color: #101207;
+        font-size: 14px;
+        box-shadow: 0 8px 24px #0008;
+      }
+      .tile em {
+        position: absolute;
+        z-index: 1;
+        bottom: 8px;
+        right: 8px;
+        font-size: 8px;
+        font-style: normal;
+        color: white;
+      }
+      .video-lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 30;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: #050605e8;
+        backdrop-filter: blur(12px);
+      }
+      .video-lightbox.open {
+        display: flex;
+      }
+      .video-dialog {
+        position: relative;
+        width: min(900px, 92vw);
+        max-height: 82vh;
+        border: 1px solid #4a5037;
+        border-radius: 16px;
+        overflow: hidden;
+        background: #090b08;
+        box-shadow: 0 24px 80px #000;
+      }
+      .video-dialog video {
+        width: 100%;
+        max-height: 82vh;
+        display: block;
+        object-fit: contain;
+        background: #090b08;
+      }
+      .video-close {
+        position: absolute;
+        z-index: 2;
+        top: 10px;
+        left: 10px;
+        width: 38px;
+        height: 38px;
+        border: 1px solid #4a5037;
+        border-radius: 50%;
+        background: #10120e;
+        color: white;
+        cursor: pointer;
+        font-size: 20px;
+      }
+      .memory-caption {
+        font-size: 10px;
+        color: #aeb4a3;
+        line-height: 1.9;
+        margin: 12px 0 0;
+      }
+      .message-card {
+        display: flex;
+        flex-direction: column;
+      }
+      .message-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .message-title h2 {
+        font-size: 17px;
+        margin: 0 0 6px;
+      }
+      .message-title p {
+        font-size: 10px;
+        color: #aeb4a3;
+        margin: 0;
+        line-height: 1.8;
+      }
+      .spark {
+        color: var(--lime);
+        font-size: 22px;
+      }
+      label {
+        display: block;
+        font-size: 10px;
+        margin: 13px 0 6px;
+        color: #e2e6d9;
+      }
+      input,
+      textarea {
+        width: 100%;
+        background: #090b08;
+        border: 1px solid #353b2b;
+        color: white;
+        border-radius: 10px;
+        padding: 11px 12px;
+        outline: 0;
+        font-size: 11px;
+      }
+      input {
+        height: 42px;
+      }
+      textarea {
+        height: 91px;
+        resize: none;
+        line-height: 1.9;
+      }
+      input:focus,
+      textarea:focus {
+        border-color: var(--lime);
+        box-shadow: 0 0 0 3px #eaff0014;
+      }
+      input::placeholder,
+      textarea::placeholder {
+        color: #6f7564;
+      }
+      .counter {
+        font-size: 9px;
+        color: #858c76;
+        text-align: left;
+        margin-top: 5px;
+      }
+      .send {
+        margin-top: 12px;
+        border: 0;
+        background: var(--lime);
+        color: #101207;
+        border-radius: 10px;
+        height: 45px;
+        font-weight: 900;
+        font-size: 11px;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .send:hover {
+        filter: brightness(1.08);
+        transform: translateY(-1px);
+      }
+      .privacy {
+        font-size: 9px;
+        text-align: center;
+        color: #828978;
+        line-height: 1.8;
+        margin: 9px 0 0;
+      }
+      .success {
+        display: none;
+        text-align: center;
+        margin: auto;
+      }
+      .success .tick {
+        width: 53px;
+        height: 53px;
+        display: grid;
+        place-items: center;
+        margin: 0 auto 12px;
+        border-radius: 50%;
+        background: var(--lime);
+        color: #080908;
+        font-size: 25px;
+      }
+      .success h2 {
+        font-size: 19px;
+      }
+      .success p {
+        font-size: 11px;
+        line-height: 2;
+        color: #bfc5b2;
+      }
+      .again {
+        border: 1px solid #555d42;
+        background: transparent;
+        color: white;
+        border-radius: 9px;
+        padding: 10px 15px;
+        font-size: 10px;
+      }
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        padding: 13px 25px 0;
+        color: #6f7663;
+        font-size: 9px;
+      }
+      .footer strong {
+        color: #b8c18e;
+      }
+      #confetti {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 10;
+      }
+      @media (max-width: 760px) {
+        body {
+          overflow: hidden;
+        }
+        .page {
+          height: 100svh;
+          min-height: 0;
+          padding: calc(10px + env(safe-area-inset-top)) 14px
+            calc(8px + env(safe-area-inset-bottom));
+        }
+        .logo {
+          font-size: 21px;
+        }
+        .tag {
+          font-size: 9px;
+          padding: 7px 10px;
+        }
+        .bell {
+          width: 33px;
+          height: 33px;
+        }
+        .cover {
+          height: 104px;
+          margin-top: 12px;
+          border-radius: 14px;
+        }
+        .cover:after {
+          font-size: 84px;
+          left: 18px;
+          top: 9px;
+        }
+        .cover-title {
+          right: 15px;
+          top: 18px;
+          font-size: 11px;
+        }
+        .cover-sub {
+          right: 15px;
+          top: 39px;
+          font-size: 9px;
+        }
+        .profile {
+          margin-top: -35px;
+          padding: 0 12px;
+          gap: 5px;
+        }
+        .avatar {
+          width: 76px;
+          height: 76px;
+          border-width: 3px;
+        }
+        .avatar-inner {
+          font-size: 21px;
+        }
+        .name {
+          font-size: 16px;
+        }
+        .handle {
+          font-size: 10px;
+        }
+        .bio {
+          font-size: 9px;
+          margin-top: 4px;
+        }
+        .online {
+          display: none;
+        }
+        .stats {
+          margin: 11px 12px 0;
+          gap: 7px;
+        }
+        .stat {
+          min-width: 0;
+          flex: 1;
+          padding: 8px 10px;
+          gap: 7px;
+        }
+        .stat b {
+          font-size: 16px;
+        }
+        .stat span {
+          font-size: 9px;
+        }
+        .content {
+          display: flex;
+          flex-direction: column;
+          margin: 12px 0 0;
+          gap: 0;
+          flex: 1;
+          min-height: 0;
+        }
+        .memories {
+          display: none;
+        }
+        .message-card {
+          padding: 14px 14px 12px;
+          border-radius: 15px;
+          flex: 1;
+          min-height: 0;
+        }
+        .message-title h2 {
+          font-size: 15px;
+          margin-bottom: 4px;
+        }
+        .message-title p {
+          font-size: 9px;
+        }
+        .spark {
+          font-size: 19px;
+        }
+        label {
+          font-size: 9px;
+          margin: 10px 0 5px;
+        }
+        input {
+          height: 39px;
+        }
+        textarea {
+          height: clamp(70px, 12svh, 92px);
+        }
+        input,
+        textarea {
+          font-size: 10px;
+          padding: 10px;
+        }
+        .send {
+          height: 43px;
+          margin-top: 10px;
+        }
+        .privacy {
+          font-size: 8px;
+          margin-top: 7px;
+        }
+        .footer {
+          padding: 9px 2px 0;
+          justify-content: center;
+          font-size: 8px;
+        }
+        .footer span:last-child {
+          display: none;
+        }
+      }
+      @media (max-height: 700px) and (max-width: 760px) {
+        .cover {
+          height: 85px;
+        }
+        .profile {
+          margin-top: -30px;
+        }
+        .avatar {
+          width: 66px;
+          height: 66px;
+        }
+        .profile {
+          grid-template-columns: 66px 1fr;
+        }
+        .name {
+          font-size: 14px;
+        }
+        .bio {
+          display: none;
+        }
+        .stats {
+          margin-top: 8px;
+        }
+        .content {
+          margin-top: 9px;
+        }
+        .message-card {
+          padding: 11px 13px;
+        }
+        label {
+          margin: 7px 0 4px;
+        }
+        input {
+          height: 35px;
+        }
+        textarea {
+          height: 61px;
+        }
+        .send {
+          height: 39px;
+          margin-top: 8px;
+        }
+        .footer {
+          padding-top: 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="confetti"></canvas>
+    <div class="page">
+      <header class="nav">
+        <div class="logo">JOO <span>DEV</span>.</div>
+        <div class="nav-right">
+          <div class="tag">10K CELEBRATION</div>
+          <button class="bell" aria-label="احتفال">✦</button>
+        </div>
+      </header>
+      <section class="cover">
+        <div class="cover-title">عيلة JOO DEV — كبرت بيكم</div>
+        <div class="cover-sub">THANK YOU FOR 10,000</div>
+      </section>
+      <section class="profile">
+        <div class="avatar">
+          <div class="avatar-inner">
+            <img
+              src="./WhatsApp Image 2026-09-01 at 12.49.25 PM.jpeg"
+              alt="JOO DEV"
+            />
+          </div>
+        </div>
+        <div class="profile-copy">
+          <h1 class="name">JOO DEV</h1>
+          <div class="handle">@joo.dev1</div>
+          <div class="bio">
+           مش مجرد 10K، دي عيلة وحكاية بنكتبها سوا.
+          </div>
+        </div>
+      </section>
+      <section class="stats">
+        <div class="stat"><b>10K</b><span>فانز في عيلتنا</span></div>
+        <div class="stat social-stat">
+          <span>تابعنا على</span>
+          <div class="social-links">
+            <a
+              class="social-link"
+              href="https://www.instagram.com/joo_dev12?utm_source=ig_web_button_share_sheet&bqrl=ZDNlZDc0MzIxNw=="
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8Zm4.2 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM17 6.2a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="social-link"
+              href="https://www.tiktok.com/@joo.dev1?is_from_webapp=1&sender_device=pc"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="TikTok"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M16.7 2c.3 2.1 1.5 3.4 3.8 3.7v3.1c-1.4-.1-2.7-.5-3.8-1.1v6.1a6.1 6.1 0 1 1-5.3-6v3.2a3.1 3.1 0 1 0 2.2 3v-12h3.1Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="social-link"
+              href="https://wa.me/201146170602"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M20 3.8A10 10 0 0 0 4.4 16.9L3 22l5.2-1.4A10 10 0 0 0 20 3.8ZM12.1 19a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3a8.2 8.2 0 1 1 7 4Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.4 7.4 0 0 1-1.3-1.7c-.1-.2 0-.4.1-.5l.4-.5.2-.4c.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.5.6.2 1.2.2 1.7.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.3-.5-.4Z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+      <main class="content">
+        <section class="memories">
+          <div class="section-head">
+            <h2>لحظات من رحلتنا</h2>
+            <span>OUR JOURNEY</span>
+          </div>
+          <div class="gallery">
+            <button class="tile" type="button" data-video="./AQNpR-UFVkF5NwHma4wgZ8K6RiTuKeyamCtrlODdAQYsLOBxRP0AoGxuAGgH5nbqUv2tiQHmOdbnbI-dijIdtHrMvorhz4-n8DGZe0EPcQ.mp4" aria-label="تشغيل فيديو لحظة الـ10K">
+              <video muted loop playsinline preload="metadata" poster="">
+                <source src="./AQNpR-UFVkF5NwHma4wgZ8K6RiTuKeyamCtrlODdAQYsLOBxRP0AoGxuAGgH5nbqUv2tiQHmOdbnbI-dijIdtHrMvorhz4-n8DGZe0EPcQ.mp4" type="video/mp4" />
+              </video>
+              <span class="play-icon">▶</span><em>10K MOMENT</em>
+            </button>
+            <button class="tile" type="button" data-video="./AQNvr9qOns-9lzmsUmuRk3Sv0T2ft-SnsyhX9wqve5aFrzSmpq_0Z7Ao6sP5qMBAWGPPq4xcUjtTbyL0aMvItGrpRbakoQj4zWbINYQ8Dw.mp4" aria-label="تشغيل فيديو الجروب">
+              <video muted loop playsinline preload="metadata">
+                <source src="./AQNvr9qOns-9lzmsUmuRk3Sv0T2ft-SnsyhX9wqve5aFrzSmpq_0Z7Ao6sP5qMBAWGPPq4xcUjtTbyL0aMvItGrpRbakoQj4zWbINYQ8Dw.mp4" type="video/mp4" />
+              </video>
+              <span class="play-icon">▶</span><em>THE COMMUNITY</em>
+            </button>
+            <button class="tile" type="button" data-video="./AQPDnDIqQFaf25OtMnKSJuAM4oVXbEY7_X4QajB15nHuC50nkTZ5LC1OOb4ApH-TM6iVaccqXA0cqpMYFyyXNt28CLYg8a2BJWjasDGWrQ.mp4" aria-label="تشغيل فيديو لحظات حلوة">
+              <video muted loop playsinline preload="metadata">
+                <source src="./AQPDnDIqQFaf25OtMnKSJuAM4oVXbEY7_X4QajB15nHuC50nkTZ5LC1OOb4ApH-TM6iVaccqXA0cqpMYFyyXNt28CLYg8a2BJWjasDGWrQ.mp4" type="video/mp4" />
+              </video>
+              <span class="play-icon">▶</span><em>GOOD VIBES</em>
+            </button>
+            <button class="tile" type="button" data-video="./AQPF0mddbuG8psgqrFucb0uDBqFM2cB3a3PXsKXl2rDB2yOGASdIF8txyXfF_Bp1TmFWnslJwUWoFTKwWo-g1tB6spaHglM7bl8QfedgSg.mp4" aria-label="تشغيل فيديو رحلة التطوير">
+              <video muted loop playsinline preload="metadata">
+                <source src="./AQPF0mddbuG8psgqrFucb0uDBqFM2cB3a3PXsKXl2rDB2yOGASdIF8txyXfF_Bp1TmFWnslJwUWoFTKwWo-g1tB6spaHglM7bl8QfedgSg.mp4" type="video/mp4" />
+              </video>
+              <span class="play-icon">▶</span><em>KEEP BUILDING</em>
+            </button>
+            <button class="tile" type="button" data-video="./AQPjudL9GVkJJxFFZYwr1qptNgPc6ITke43hCt77X0hwrGbEyTfCigmjDE-S2uoGRc6o1xYIHpJ0ex6yZQ5Ug-HuEPUPdd_pIDJIJA4-ug.mp4" aria-label="تشغيل فيديو المرحلة الجاية">
+              <video muted loop playsinline preload="metadata">
+                <source src="./AQPjudL9GVkJJxFFZYwr1qptNgPc6ITke43hCt77X0hwrGbEyTfCigmjDE-S2uoGRc6o1xYIHpJ0ex6yZQ5Ug-HuEPUPdd_pIDJIJA4-ug.mp4" type="video/mp4" />
+              </video>
+              <span class="play-icon">▶</span><em>NEXT LEVEL</em>
+            </button>
+          </div>
+          <p class="memory-caption">
+            كل لايك، كومنت، وشير كان خطوة في الطريق. واللي جاي أحلى طول ما إحنا
+            سوا.
+          </p>
+        </section>
+        <section class="message-card">
+          <form id="form">
+            <div class="message-title">
+              <div>
+                <h2>رساله منك لي JOO DEV ❤️</h2>
+                <p>رسالتك هتفضل ذكرى من عيلتنا، وي نشاركها في فيديوهات .</p>
+              </div>
+              <div class="spark">✳</div>
+            </div>
+            <label for="msg">رسالتك لينا</label>
+            <textarea
+              id="msg"
+              maxlength="240"
+              placeholder="مبروك يا JOO DEV! فرحان إني واحد منكم… وعقبال المليون ❤️"
+              required
+            ></textarea>
+            <div class="counter"><span id="count">0</span> / 240</div>
+            <button class="send" type="submit">
+              إرسال الرسالة على واتساب&nbsp; ↗
+            </button>
+            <p class="privacy">
+              هتفتح واتساب لإرسال رسالتك مباشرة إلى JOO DEV.
+            </p>
+          </form>
+          <div class="success" id="success">
+            <div class="tick">✓</div>
+            <h2>رسالتك وصلت يا يحته مني ❤️</h2>
+            <p>وجودك هو اللي مدي للـ 10K معنى. شكرًا إنك من عيلة JOO DEV!</p>
+            <button class="again" id="again" type="button">
+              إرسال رسالة تانية
+            </button>
+          </div>
+        </section>
+      </main>
+      <footer class="footer">
+        <span><strong>JOO DEV</strong> · BUILT WITH OUR FANS</span
+        ><span>مشوارنا لسه بيبدأ ✦</span>
+      </footer>
+    </div>
+    <div class="video-lightbox" id="video-lightbox" role="dialog" aria-modal="true" aria-label="مشغل الفيديو">
+      <div class="video-dialog">
+        <button class="video-close" id="video-close" type="button" aria-label="إغلاق الفيديو">×</button>
+        <video id="lightbox-video" controls autoplay playsinline></video>
+      </div>
+    </div>
+    <script>
+      const videoLightbox = document.querySelector("#video-lightbox");
+      const lightboxVideo = document.querySelector("#lightbox-video");
+      const videoClose = document.querySelector("#video-close");
+
+      document.querySelectorAll(".tile").forEach((tile) => {
+        tile.addEventListener("click", () => {
+          lightboxVideo.src = tile.dataset.video;
+          lightboxVideo.load();
+          videoLightbox.classList.add("open");
+          lightboxVideo.play().catch(() => {});
+        });
+      });
+
+      function closeVideo() {
+        lightboxVideo.pause();
+        lightboxVideo.removeAttribute("src");
+        lightboxVideo.load();
+        videoLightbox.classList.remove("open");
+      }
+
+      videoClose.addEventListener("click", closeVideo);
+      videoLightbox.addEventListener("click", (event) => {
+        if (event.target === videoLightbox) closeVideo();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && videoLightbox.classList.contains("open")) {
+          closeVideo();
+        }
+      });
+
+      const form = document.querySelector("#form"),
+        msg = document.querySelector("#msg"),
+        count = document.querySelector("#count"),
+        success = document.querySelector("#success");
+
+      const messageSuggestions = [
+        "مبروك يا هندسة  وعقبال المليون يا رب!❤️",
+        "تستاهل كل خير يا بشمهندس، فخورين بيك ❤️",
+        "",
+      ];
+
+      let suggestionIndex = Math.floor(
+        Math.random() * messageSuggestions.length,
+      );
+      msg.placeholder = messageSuggestions[suggestionIndex];
+
+      function showNextSuggestion() {
+        if (msg.value.length > 0) return;
+        suggestionIndex = (suggestionIndex + 1) % messageSuggestions.length;
+        msg.placeholder = messageSuggestions[suggestionIndex];
+      }
+
+      msg.addEventListener("focus", showNextSuggestion);
+      const suggestionTimer = setInterval(showNextSuggestion, 4000);
+
+      msg.addEventListener(
+        "input",
+        () => (count.textContent = msg.value.length),
+      );
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const message = msg.value.trim();
+        if (!message) return;
+        const phone = "201146170602";
+        const text = `رسالة احتفال GO DEV:\n${message}`;
+        window.open(
+          `https://wa.me/${phone}?text=${encodeURIComponent(text)}`,
+          "_blank",
+          "noopener,noreferrer",
+        );
+        form.style.display = "none";
+        success.style.display = "block";
+        burst();
+      });
+      document.querySelector("#again").addEventListener("click", () => {
+        form.reset();
+        count.textContent = "0";
+        msg.placeholder = messageSuggestions[suggestionIndex];
+        success.style.display = "none";
+        form.style.display = "block";
+      });
+      const c = document.querySelector("#confetti"),
+        x = c.getContext("2d");
+      let pieces = [];
+      function fit() {
+        let d = Math.min(devicePixelRatio || 1, 2);
+        c.width = innerWidth * d;
+        c.height = innerHeight * d;
+        c.style.width = innerWidth + "px";
+        c.style.height = innerHeight + "px";
+        x.setTransform(d, 0, 0, d, 0, 0);
+      }
+      addEventListener("resize", fit);
+      fit();
+      function burst() {
+        for (let i = 0; i < 95; i++)
+          pieces.push({
+            x: innerWidth / 2,
+            y: innerHeight * 0.55,
+            vx: (Math.random() - 0.5) * 8,
+            vy: -Math.random() * 8 - 2,
+            g: 0.18,
+            s: 2 + Math.random() * 5,
+            a: 1,
+            r: Math.random() * 4,
+          });
+      }
+      function draw() {
+        x.clearRect(0, 0, innerWidth, innerHeight);
+        pieces = pieces.filter((p) => p.a > 0.03 && p.y < innerHeight + 20);
+        for (let p of pieces) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.g;
+          p.a *= 0.986;
+          x.save();
+          x.globalAlpha = p.a;
+          x.fillStyle = "#eaff00";
+          x.translate(p.x, p.y);
+          x.rotate((p.r += 0.08));
+          x.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 1.5);
+          x.restore();
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    </script>
+  </body>
+</html>
